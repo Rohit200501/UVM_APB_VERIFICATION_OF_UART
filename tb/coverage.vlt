@@ -1,0 +1,9 @@
+`verilator_config
+// ---------------------------------------------------------------------------
+// Code coverage is collected for the DUT (rtl/) only.
+// The UVM library and the testbench are excluded.
+// ---------------------------------------------------------------------------
+coverage_off -file "*uvm*"
+coverage_off -file "*/tb/*"
+coverage_off -file "tb/*"
+coverage_off -file "*verilated_std*"
