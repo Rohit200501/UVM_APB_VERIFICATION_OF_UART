@@ -1,0 +1,12 @@
+APB-UART UVM regression - seed 1 - Fri Dec 11 16:51:55 IST 2026
+uart_rohit_rvce_test         PASS   errors=0   fatals=0   sva=0   sim=960us      wall=4.9s
+uart_reg_reset_test          PASS   errors=0   fatals=0   sva=0   sim=10us       wall=0.1s
+uart_reg_access_test         PASS   errors=0   fatals=0   sva=0   sim=61us       wall=0.9s
+uart_loopback_test           PASS   errors=0   fatals=0   sva=0   sim=887us      wall=4.2s
+uart_format_sweep_test       PASS   errors=0   fatals=0   sva=0   sim=753us      wall=6.1s
+uart_baud_sweep_test         PASS   errors=0   fatals=0   sva=0   sim=4ms        wall=18.2s
+uart_error_inject_test       PASS   errors=0   fatals=0   sva=0   sim=324us      wall=1.7s
+uart_fifo_overflow_test      PASS   errors=0   fatals=0   sva=0   sim=514us      wall=2.8s
+uart_interrupt_test          PASS   errors=0   fatals=0   sva=0   sim=588us      wall=2.9s
+uart_random_test             PASS   errors=0   fatals=0   sva=0   sim=1ms        wall=7.3s
+10 passed, 0 failed
