@@ -1,0 +1,88 @@
+[TB_TOP] Dumping waveform to sim/waves/uart_interrupt_test.vcd
+UVM_INFO @ 0: reporter [RNTST] Running test uart_interrupt_test...
+UVM_INFO tb/tests/uart_base_test.svh(76) @ 0: uvm_test_top [BANNER] 
+  ###################################################################
+  #                                                                 #
+  #     UVM-Based Verification of an APB Peripheral with UART       #
+  #                 Simulator : Verilator + UVM 2020                #
+  #                                                                 #
+  #        Designed & Verified by :  R o h i t   ,   R V C E        #
+  #                                                                 #
+  ###################################################################
+  TEST : uart_interrupt_test
+UVM_INFO tb/tests/uart_base_test.svh(90) @ 290000: uvm_test_top [TEST] Starting virtual sequence interrupt_vseq
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 350000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8N1, BAUD.DIV=7 (bit=128 clk, 390625 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(212) @ 350000: uvm_test_top.env.vsqr@@vseq [IRQ] IER = 0: irq = 0 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 430000: uvm_test_top.env.vsqr@@vseq [IRQ] TXE enabled with empty TX FIFO: irq = 1 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 490000: uvm_test_top.env.vsqr@@vseq [IRQ] TXE drops when the FIFO has data: irq = 0 after 3 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 52090000: uvm_test_top.env.vsqr@@vseq [IRQ] TXE rises when the FIFO drains: irq = 1 after 2578 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 78190000: uvm_test_top.env.vsqr@@vseq [IRQ] IER cleared: irq = 0 after 2 clocks
+UVM_INFO tb/uart_agent/uart_seq_lib.svh(41) @ 78250000: uvm_test_top.env.uart_agt.sqr@@vseq.uart_string_seq [UART_SEQ] Sending "ab" into the DUT RX pin
+UVM_INFO tb/seq/uart_base_vseq.svh(212) @ 134570000: uvm_test_top.env.vsqr@@vseq [IRQ] RX level 2 < threshold 3: irq = 0 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 134590000: uvm_test_top.env.vsqr@@vseq [ISR] RXNE below threshold: ISR=0x01 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 162750000: uvm_test_top.env.vsqr@@vseq [IRQ] RX level reached threshold 3: irq = 1 after 0 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 162790000: uvm_test_top.env.vsqr@@vseq [ISR] RXNE at threshold: ISR=0x03 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 162910000: uvm_test_top.env.vsqr@@vseq [IRQ] RX level 2 < threshold after one read: irq = 0 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 163210000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8N1, BAUD.DIV=7 (bit=128 clk, 390625 Bd @ 50 MHz)  TX=0 RX=1            
+UVM_WARNING $UVM_HOME/reg/uvm_reg.svh(1664) @ 163930000: reporter [PREDICT_NOK] status UVM_NOT_OK; skip prediction.
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 163970000: uvm_test_top.env.vsqr@@vseq [IRQ] TX overflow interrupt: irq = 1 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 164030000: uvm_test_top.env.vsqr@@vseq [IRQ] TXOVF cleared: irq = 0 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 164090000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8N1, BAUD.DIV=7 (bit=128 clk, 390625 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/apb_agent/apb_driver.svh(90) @ 585270000: uvm_test_top.env.apb_agt.drv [APB_DRV] Driven 382 APB transfers
+UVM_INFO tb/apb_agent/apb_monitor.svh(74) @ 585270000: uvm_test_top.env.apb_agt.mon [APB_MON] Observed 35 writes, 347 reads, 1 PSLVERR responses
+UVM_INFO tb/env/uart_coverage.svh(147) @ 585270000: uvm_test_top.env.cov [COV] 
+  ------------------ FUNCTIONAL COVERAGE -------------------
+  cg_apb   (registers / access / response) :  64.24 %
+  cg_frame (UART frame formats / data)     :  41.25 %
+  cg_irq   (interrupt sources)             :  33.33 %
+  cg_ctrl  (operating modes)               :  66.67 %
+  ('make cov' merges these covergroups over all tests)
+  ----------------------------------------------------------
+UVM_INFO tb/env/uart_scoreboard.svh(230) @ 585270000: uvm_test_top.env.sb [SB] 
+  ------------------- SCOREBOARD SUMMARY -------------------
+  TX path (APB -> uart_txd)  : 19 match, 0 mismatch
+  RX path (uart_rxd -> APB)  : 3 match, 0 mismatch
+  PSLVERR responses checked  : 0 ok, 0 wrong
+  TX FIFO overflow attempts  : 1
+  RX overruns (model)        : 0
+  ID register checks (RVCE)  : 0
+  Text seen on TX line       : "IRQ..`l.........C.j"
+  Text read back from RXDATA : "abc"
+  ----------------------------------------------------------
+UVM_INFO tb/uart_agent/uart_driver.svh(83) @ 585270000: uvm_test_top.env.uart_agt.drv [UART_DRV] Driven 3 frames into DUT RX
+UVM_INFO tb/uart_agent/uart_monitor.svh(128) @ 585270000: uvm_test_top.env.uart_agt.rx_mon [UART_MON] [RX line] 3 frames, 0 parity errors, 0 framing errors
+UVM_INFO tb/uart_agent/uart_monitor.svh(128) @ 585270000: uvm_test_top.env.uart_agt.tx_mon [UART_MON] [TX line] 19 frames, 0 parity errors, 0 framing errors
+UVM_INFO tb/tests/uart_base_test.svh(114) @ 585270000: uvm_test_top [RESULT] 
+  *****************************************************
+  ***  TEST PASSED : uart_interrupt_test              ***
+  ***  APB-UART UVM Verification  |  Rohit, RVCE    ***
+  *****************************************************
+UVM_INFO $UVM_HOME/base/uvm_report_server.svh(1009) @ 585270000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   27
+UVM_WARNING :    1
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APB_DRV]     1
+[APB_MON]     1
+[BANNER]     1
+[COV]     1
+[IRQ]    10
+[ISR]     2
+[PREDICT_NOK]     1
+[RESULT]     1
+[RNTST]     1
+[SB]     1
+[TEST]     1
+[UART_DRV]     1
+[UART_MON]     2
+[UART_SEQ]     1
+[VSEQ]     3
+
+- $UVM_HOME/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 585us; walltime 2.576 s; speed 227.211 us/s
+- Verilator: cpu 2.536 s on 1 threads; allocated 28 MB

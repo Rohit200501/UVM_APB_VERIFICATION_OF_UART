@@ -1,0 +1,92 @@
+[TB_TOP] Dumping waveform to sim/waves/uart_format_sweep_test.vcd
+UVM_INFO @ 0: reporter [RNTST] Running test uart_format_sweep_test...
+UVM_INFO tb/tests/uart_base_test.svh(76) @ 0: uvm_test_top [BANNER] 
+  ###################################################################
+  #                                                                 #
+  #     UVM-Based Verification of an APB Peripheral with UART       #
+  #                 Simulator : Verilator + UVM 2020                #
+  #                                                                 #
+  #        Designed & Verified by :  R o h i t   ,   R V C E        #
+  #                                                                 #
+  ###################################################################
+  TEST : uart_format_sweep_test
+UVM_INFO tb/tests/uart_base_test.svh(90) @ 290000: uvm_test_top [TEST] Starting virtual sequence format_sweep_vseq
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 350000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 5N1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 23510000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 5N2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 49550000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 5E1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 75590000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 5E2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 104510000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 5O1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 130550000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 5O2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 159470000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 6N1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 185510000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 6N2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 214430000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 6E1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 243370000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 6E2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 275170000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 6O1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 304110000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 6O2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 335910000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 7N1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 364850000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 7N2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 396650000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 7E1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 428590000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 7E2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 463270000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 7O1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 495210000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 7O2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 529890000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8N1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 561830000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8N2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 596510000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8E1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 631190000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8E2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 668750000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8O1, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 703430000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8O2, BAUD.DIV=2 (bit=48 clk, 1041666 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 740990000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8N1, BAUD.DIV=26 (bit=432 clk, 115740 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/apb_agent/apb_driver.svh(90) @ 749990000: uvm_test_top.env.apb_agt.drv [APB_DRV] Driven 1795 APB transfers
+UVM_INFO tb/apb_agent/apb_monitor.svh(74) @ 749990000: uvm_test_top.env.apb_agt.mon [APB_MON] Observed 122 writes, 1673 reads, 0 PSLVERR responses
+UVM_INFO tb/env/uart_coverage.svh(147) @ 749990000: uvm_test_top.env.cov [COV] 
+  ------------------ FUNCTIONAL COVERAGE -------------------
+  cg_apb   (registers / access / response) :  45.33 %
+  cg_frame (UART frame formats / data)     :  80.00 %
+  cg_irq   (interrupt sources)             :   0.00 %
+  cg_ctrl  (operating modes)               :  50.00 %
+  ('make cov' merges these covergroups over all tests)
+  ----------------------------------------------------------
+UVM_INFO tb/env/uart_scoreboard.svh(230) @ 749990000: uvm_test_top.env.sb [SB] 
+  ------------------- SCOREBOARD SUMMARY -------------------
+  TX path (APB -> uart_txd)  : 72 match, 0 mismatch
+  RX path (uart_rxd -> APB)  : 72 match, 0 mismatch
+  PSLVERR responses checked  : 0 ok, 0 wrong
+  TX FIFO overflow attempts  : 0
+  RX overruns (model)        : 0
+  ID register checks (RVCE)  : 0
+  Text seen on TX line       : "....................!.4.-).,..6.'!..!.{gfx\.lf2q}.t".(x.o.. ..>@..."
+  Text read back from RXDATA : "..................2).36&.?.?>. &8....vZs6aP.?`B./5.e.r...U.s.U.H..."
+  ----------------------------------------------------------
+UVM_INFO tb/uart_agent/uart_driver.svh(83) @ 749990000: uvm_test_top.env.uart_agt.drv [UART_DRV] Driven 72 frames into DUT RX
+UVM_INFO tb/uart_agent/uart_monitor.svh(128) @ 749990000: uvm_test_top.env.uart_agt.rx_mon [UART_MON] [RX line] 72 frames, 0 parity errors, 0 framing errors
+UVM_INFO tb/uart_agent/uart_monitor.svh(128) @ 749990000: uvm_test_top.env.uart_agt.tx_mon [UART_MON] [TX line] 72 frames, 0 parity errors, 0 framing errors
+UVM_INFO tb/tests/uart_base_test.svh(114) @ 749990000: uvm_test_top [RESULT] 
+  *****************************************************
+  ***  TEST PASSED : uart_format_sweep_test           ***
+  ***  APB-UART UVM Verification  |  Rohit, RVCE    ***
+  *****************************************************
+UVM_INFO $UVM_HOME/base/uvm_report_server.svh(1009) @ 749990000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   36
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APB_DRV]     1
+[APB_MON]     1
+[BANNER]     1
+[COV]     1
+[RESULT]     1
+[RNTST]     1
+[SB]     1
+[TEST]     1
+[UART_DRV]     1
+[UART_MON]     2
+[VSEQ]    25
+
+- $UVM_HOME/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 750us; walltime 5.978 s; speed 125.461 us/s
+- Verilator: cpu 5.425 s on 1 threads; allocated 28 MB

@@ -1,0 +1,93 @@
+[TB_TOP] Dumping waveform to sim/waves/uart_error_inject_test.vcd
+UVM_INFO @ 0: reporter [RNTST] Running test uart_error_inject_test...
+UVM_INFO tb/tests/uart_base_test.svh(76) @ 0: uvm_test_top [BANNER] 
+  ###################################################################
+  #                                                                 #
+  #     UVM-Based Verification of an APB Peripheral with UART       #
+  #                 Simulator : Verilator + UVM 2020                #
+  #                                                                 #
+  #        Designed & Verified by :  R o h i t   ,   R V C E        #
+  #                                                                 #
+  ###################################################################
+  TEST : uart_error_inject_test
+UVM_INFO tb/tests/uart_base_test.svh(90) @ 290000: uvm_test_top [TEST] Starting virtual sequence error_inject_vseq
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 350000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 8E1, BAUD.DIV=7 (bit=128 clk, 390625 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(212) @ 390000: uvm_test_top.env.vsqr@@vseq [IRQ] no error yet: irq = 0 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 31110000: uvm_test_top.env.vsqr@@vseq [IRQ] parity error: irq = 1 after 0 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 31150000: uvm_test_top.env.vsqr@@vseq [ISR] after parity error: ISR=0x07 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 31310000: uvm_test_top.env.vsqr@@vseq [IRQ] PERR cleared (W1C): irq = 0 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 31330000: uvm_test_top.env.vsqr@@vseq [ISR] after W1C: ISR=0x01 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 62050000: uvm_test_top.env.vsqr@@vseq [IRQ] framing error: irq = 1 after 0 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 62090000: uvm_test_top.env.vsqr@@vseq [ISR] after framing error: ISR=0x0b as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 62250000: uvm_test_top.env.vsqr@@vseq [IRQ] FERR cleared (W1C): irq = 0 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 92950000: uvm_test_top.env.vsqr@@vseq [IRQ] parity+framing error: irq = 1 after 0 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 92990000: uvm_test_top.env.vsqr@@vseq [ISR] after double error: ISR=0x0f as expected
+UVM_INFO tb/seq/uart_vseq_lib.svh(300) @ 101470000: uvm_test_top.env.vsqr@@vseq [GLITCH] 1/4-bit glitch on RX rejected (RX FIFO still empty)
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 101510000: uvm_test_top.env.vsqr@@vseq [ISR] after glitch: ISR=0x01 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 132350000: uvm_test_top.env.vsqr@@vseq [ISR] after a good frame: ISR=0x01 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(212) @ 132350000: uvm_test_top.env.vsqr@@vseq [IRQ] after a good frame: irq = 0 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(80) @ 132430000: uvm_test_top.env.vsqr@@vseq [VSEQ] DUT configured: 7O2, BAUD.DIV=7 (bit=128 clk, 390625 Bd @ 50 MHz)  TX=1 RX=1            
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 163150000: uvm_test_top.env.vsqr@@vseq [IRQ] odd-parity error: irq = 1 after 0 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 163190000: uvm_test_top.env.vsqr@@vseq [ISR] after odd-parity error: ISR=0x07 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(188) @ 199210000: uvm_test_top.env.vsqr@@vseq [ISR] masked parity error: ISR=0x07 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(212) @ 199210000: uvm_test_top.env.vsqr@@vseq [IRQ] PERR masked by IER: irq = 0 as expected
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 199290000: uvm_test_top.env.vsqr@@vseq [IRQ] PERR unmasked: irq = 1 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(205) @ 199430000: uvm_test_top.env.vsqr@@vseq [IRQ] PERR cleared: irq = 0 after 2 clocks
+UVM_INFO tb/seq/uart_base_vseq.svh(97) @ 199450000: uvm_test_top.env.vsqr@@vseq [VSEQ] CPU writes "RVCE" to TXDATA
+UVM_INFO tb/apb_agent/apb_driver.svh(90) @ 321910000: uvm_test_top.env.apb_agt.drv [APB_DRV] Driven 130 APB transfers
+UVM_INFO tb/apb_agent/apb_monitor.svh(74) @ 321910000: uvm_test_top.env.apb_agt.mon [APB_MON] Observed 17 writes, 113 reads, 0 PSLVERR responses
+UVM_INFO tb/env/uart_coverage.svh(147) @ 321910000: uvm_test_top.env.cov [COV] 
+  ------------------ FUNCTIONAL COVERAGE -------------------
+  cg_apb   (registers / access / response) :  49.82 %
+  cg_frame (UART frame formats / data)     :  61.25 %
+  cg_irq   (interrupt sources)             :  66.67 %
+  cg_ctrl  (operating modes)               :  50.00 %
+  ('make cov' merges these covergroups over all tests)
+  ----------------------------------------------------------
+UVM_INFO tb/env/uart_scoreboard.svh(230) @ 321910000: uvm_test_top.env.sb [SB] 
+  ------------------- SCOREBOARD SUMMARY -------------------
+  TX path (APB -> uart_txd)  : 4 match, 0 mismatch
+  RX path (uart_rxd -> APB)  : 6 match, 0 mismatch
+  PSLVERR responses checked  : 0 ok, 0 wrong
+  TX FIFO overflow attempts  : 0
+  RX overruns (model)        : 0
+  ID register checks (RVCE)  : 0
+  Text seen on TX line       : "RVCE"
+  Text read back from RXDATA : "PFBGom"
+  ----------------------------------------------------------
+UVM_INFO tb/uart_agent/uart_driver.svh(83) @ 321910000: uvm_test_top.env.uart_agt.drv [UART_DRV] Driven 6 frames into DUT RX
+UVM_INFO tb/uart_agent/uart_monitor.svh(128) @ 321910000: uvm_test_top.env.uart_agt.rx_mon [UART_MON] [RX line] 6 frames, 4 parity errors, 2 framing errors
+UVM_INFO tb/uart_agent/uart_monitor.svh(128) @ 321910000: uvm_test_top.env.uart_agt.tx_mon [UART_MON] [TX line] 4 frames, 0 parity errors, 0 framing errors
+UVM_INFO tb/tests/uart_base_test.svh(114) @ 321910000: uvm_test_top [RESULT] 
+  *****************************************************
+  ***  TEST PASSED : uart_error_inject_test           ***
+  ***  APB-UART UVM Verification  |  Rohit, RVCE    ***
+  *****************************************************
+UVM_INFO $UVM_HOME/base/uvm_report_server.svh(1009) @ 321910000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   34
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[APB_DRV]     1
+[APB_MON]     1
+[BANNER]     1
+[COV]     1
+[GLITCH]     1
+[IRQ]    11
+[ISR]     8
+[RESULT]     1
+[RNTST]     1
+[SB]     1
+[TEST]     1
+[UART_DRV]     1
+[UART_MON]     2
+[VSEQ]     3
+
+- $UVM_HOME/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 322us; walltime 1.551 s; speed 207.537 us/s
+- Verilator: cpu 1.489 s on 1 threads; allocated 28 MB
