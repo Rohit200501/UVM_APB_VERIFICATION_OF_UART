@@ -1,0 +1,1 @@
+genhtml -q --branch-coverage -o sim/cov/html sim/cov/merged.info
