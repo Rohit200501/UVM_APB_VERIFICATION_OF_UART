@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - merged.info - rtl/rtl/uart_baud_gen.sv</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html">top level</a> - <a href="index.html">rtl/rtl</a> - uart_baud_gen.sv<span style="font-size: 80%;"> (source / <a href="uart_baud_gen.sv.func-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">merged.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">19</td>
+            <td class="headerCovTableEntry">19</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-06 15:43:34</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryMed">79.7&nbsp;%</td>
+            <td class="headerCovTableEntry">74</td>
+            <td class="headerCovTableEntry">59</td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 :             : //=============================================================================</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : //  Project     : UVM-Based Verification of an APB Peripheral with UART</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : //  Author      : Rohit, RV College of Engineering (RVCE)</span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : //  File        : uart_baud_gen.sv</span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : //  Description : 16x oversampling baud-rate tick generator.</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : //                tick16 pulses once every (div+1) PCLK cycles, so one UART</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : //                bit lasts 16*(div+1) PCLK cycles.</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : //                  baud = f_PCLK / (16 * (div + 1))</span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : //                  e.g. 50 MHz, div = 26  -&gt;  115 741 Bd (0.47 % error)</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : //=============================================================================</span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : module uart_baud_gen (</span>
+<span id="L12"><span class="lineNum">      12</span>         [<span class="tlaGBC" title="Branch &quot;clk:0-&gt;1&quot; was taken 454457 times"> + </span><span class="tlaGBC" title="Branch &quot;clk:1-&gt;0&quot; was taken 454447 times"> + </span>]:<span class="tlaGNC tlaBgGNC">      454457 :   input  logic        clk,</span></span>
+<span id="L13"><span class="lineNum">      13</span>         [<span class="tlaGBC" title="Branch &quot;rst_n:0-&gt;1&quot; was taken 10 times"> + </span><span class="tlaUNC" title="Branch &quot;rst_n:1-&gt;0&quot; was not taken"> - </span>]:<span class="tlaGNC">          10 :   input  logic        rst_n,</span></span>
+<span id="L14"><span class="lineNum">      14</span>         [<span class="tlaGBC" title="Branch &quot;enable:0-&gt;1&quot; was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;enable:1-&gt;0&quot; was taken 4 times"> + </span>]:<span class="tlaGNC">          11 :   input  logic        enable,</span></span>
+<span id="L15"><span class="lineNum">      15</span>   [<span class="tlaGBC" title="Branch &quot;div[0]:0-&gt;1&quot; was taken 10 times"> + </span><span class="tlaGBC" title="Branch &quot;div[0]:1-&gt;0&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;div[10]:0-&gt;1&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[10]:1-&gt;0&quot; was taken 2 times"> + </span> :<span class="tlaGNC">          16 :   input  logic [15:0] div,</span></span>
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;div[11]:0-&gt;1&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[11]:1-&gt;0&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[12]:0-&gt;1&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[12]:1-&gt;0&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[13]:0-&gt;1&quot; was taken 2 times"> + </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;div[13]:1-&gt;0&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[14]:0-&gt;1&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[14]:1-&gt;0&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[15]:0-&gt;1&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[15]:1-&gt;0&quot; was taken 2 times"> + </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;div[1]:0-&gt;1&quot; was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;div[1]:1-&gt;0&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;div[2]:0-&gt;1&quot; was taken 10 times"> + </span><span class="tlaGBC" title="Branch &quot;div[2]:1-&gt;0&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;div[3]:0-&gt;1&quot; was taken 16 times"> + </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;div[3]:1-&gt;0&quot; was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;div[4]:0-&gt;1&quot; was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;div[4]:1-&gt;0&quot; was taken 9 times"> + </span><span class="tlaGBC" title="Branch &quot;div[5]:0-&gt;1&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;div[5]:1-&gt;0&quot; was taken 3 times"> + </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;div[6]:0-&gt;1&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;div[6]:1-&gt;0&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[7]:0-&gt;1&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[7]:1-&gt;0&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[8]:0-&gt;1&quot; was taken 3 times"> + </span> 
+<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch &quot;div[8]:1-&gt;0&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[9]:0-&gt;1&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;div[9]:1-&gt;0&quot; was taken 2 times"> + </span>]
+<span id="L16"><span class="lineNum">      16</span>         [<span class="tlaGBC" title="Branch &quot;tick16:0-&gt;1&quot; was taken 47636 times"> + </span><span class="tlaGBC" title="Branch &quot;tick16:1-&gt;0&quot; was taken 47636 times"> + </span>]:<span class="tlaGNC">       47636 :   output logic        tick16</span></span>
+<span id="L17"><span class="lineNum">      17</span>                 :             : );</span>
+<span id="L18"><span class="lineNum">      18</span>                 :             : </span>
+<span id="L19"><span class="lineNum">      19</span>   [<span class="tlaGBC" title="Branch &quot;cnt[0]:0-&gt;1&quot; was taken 216055 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[0]:1-&gt;0&quot; was taken 216053 times"> + </span><span class="tlaUNC" title="Branch &quot;cnt[10]:0-&gt;1&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[10]:1-&gt;0&quot; was not taken"> - </span> :<span class="tlaGNC">      216055 :   logic [15:0] cnt;</span></span>
+<span class="lineNum">        </span> <span class="tlaUNC" title="Branch &quot;cnt[11]:0-&gt;1&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[11]:1-&gt;0&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[12]:0-&gt;1&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[12]:1-&gt;0&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[13]:0-&gt;1&quot; was not taken"> - </span> 
+<span class="lineNum">        </span> <span class="tlaUNC" title="Branch &quot;cnt[13]:1-&gt;0&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[14]:0-&gt;1&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[14]:1-&gt;0&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[15]:0-&gt;1&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[15]:1-&gt;0&quot; was not taken"> - </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;cnt[1]:0-&gt;1&quot; was taken 113030 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[1]:1-&gt;0&quot; was taken 113026 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[2]:0-&gt;1&quot; was taken 46772 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[2]:1-&gt;0&quot; was taken 46767 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[3]:0-&gt;1&quot; was taken 17113 times"> + </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;cnt[3]:1-&gt;0&quot; was taken 17112 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[4]:0-&gt;1&quot; was taken 7051 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[4]:1-&gt;0&quot; was taken 7048 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[5]:0-&gt;1&quot; was taken 2296 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[5]:1-&gt;0&quot; was taken 2296 times"> + </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;cnt[6]:0-&gt;1&quot; was taken 989 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[6]:1-&gt;0&quot; was taken 988 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[7]:0-&gt;1&quot; was taken 330 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[7]:1-&gt;0&quot; was taken 329 times"> + </span><span class="tlaGBC" title="Branch &quot;cnt[8]:0-&gt;1&quot; was taken 329 times"> + </span> 
+<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch &quot;cnt[8]:1-&gt;0&quot; was taken 329 times"> + </span><span class="tlaUNC" title="Branch &quot;cnt[9]:0-&gt;1&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;cnt[9]:1-&gt;0&quot; was not taken"> - </span>]
+<span id="L20"><span class="lineNum">      20</span>                 :             : </span>
+<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">      454457 :   always_ff @(posedge clk or negedge rst_n) begin</span></span>
+<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">         100 :     if (!rst_n) begin</span></span>
+<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">         100 :       cnt    &lt;= '0;</span></span>
+<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaGNC">         100 :       tick16 &lt;= 1'b0;</span></span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">        2756 :     end else if (!enable) begin</span></span>
+<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">        2756 :       cnt    &lt;= '0;</span></span>
+<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">        2756 :       tick16 &lt;= 1'b0;</span></span>
+<span id="L28"><span class="lineNum">      28</span>                 :             : `ifdef BUG_BAUD</span>
+<span id="L29"><span class="lineNum">      29</span>                 :             :     end else if (cnt &gt;= div - 16'd1) begin             // injected bug: off-by-one</span>
+<span id="L30"><span class="lineNum">      30</span>                 :             : `else</span>
+<span id="L31"><span class="lineNum">      31</span>         [<span class="tlaGBC" title="Branch &quot;if&quot; was taken 47636 times"> + </span><span class="tlaGBC" title="Branch &quot;else&quot; was taken 403965 times"> + </span>]:<span class="tlaGNC">      403965 :     end else if (cnt &gt;= div) begin</span></span>
+<span id="L32"><span class="lineNum">      32</span>                 :             : `endif</span>
+<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">       47636 :       cnt    &lt;= '0;</span></span>
+<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">       47636 :       tick16 &lt;= 1'b1;</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">      403965 :     end else begin</span></span>
+<span id="L36"><span class="lineNum">      36</span>                 :<span class="tlaGNC">      403965 :       cnt    &lt;= cnt + 16'd1;</span></span>
+<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">      403965 :       tick16 &lt;= 1'b0;</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 :             :     end</span>
+<span id="L39"><span class="lineNum">      39</span>                 :             :   end</span>
+<span id="L40"><span class="lineNum">      40</span>                 :             : </span>
+<span id="L41"><span class="lineNum">      41</span>                 :             : endmodule : uart_baud_gen</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
