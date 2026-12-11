@@ -1,0 +1,120 @@
+[*]
+[*] GTKWave save file : APB-UART UVM Verification  |  Rohit, RVCE
+[*] Usage (from the project root):
+[*]   gtkwave sim/waves/uart_rohit_rvce_test.vcd waves/apb_uart.gtkw
+[*]   or simply:  make wave
+[*] All text signals are pre-set to ASCII so "Rohit RVCE" is readable.
+[*]
+[timestart] 0
+[size] 1900 1050
+[pos] -1 -1
+*-19.400000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_top.
+[treeopen] tb_top.dut.
+[sst_width] 220
+[signals_width] 260
+[sst_expanded] 0
+[sst_vpaned_height] 300
+@200
+-======== Rohit RVCE ========
+@820
+[color] 3
+tb_top.banner_name[79:0]
+[color] 3
+tb_top.test_name[255:0]
+@200
+-
+-Clock / Reset
+@28
+tb_top.PCLK
+tb_top.PRESETn
+@200
+-
+-APB4 bus
+@28
+tb_top.apb.PSEL
+tb_top.apb.PENABLE
+tb_top.apb.PWRITE
+@22
+tb_top.apb.PADDR[11:0]
+@820
+[color] 2
+tb_top.apb.reg_name[63:0]
+@22
+tb_top.apb.PWDATA[31:0]
+@28
+tb_top.apb.PSTRB[3:0]
+@22
+tb_top.apb.PRDATA[31:0]
+@28
+tb_top.apb.PREADY
+[color] 1
+tb_top.apb.PSLVERR
+@200
+-
+-CPU view (ASCII)
+@820
+[color] 4
+tb_top.apb.wr_char[7:0]
+[color] 4
+tb_top.apb.wr_text[127:0]
+[color] 5
+tb_top.apb.rd_char[7:0]
+[color] 5
+tb_top.apb.rd_text[127:0]
+@200
+-
+-DUT transmitter
+@2022
+^1 waves/uart_state.txt
+tb_top.dut.tx_state[2:0]
+@24
+tb_top.dut.txf_level[4:0]
+@820
+tb_top.dut.tx_char[7:0]
+@28
+[color] 3
+tb_top.uart.txd
+@200
+-
+-UART TX line decoded by the UVM monitor
+@820
+tb_top.uart.tx_field[47:0]
+@28
+tb_top.uart.tx_sample
+@820
+[color] 4
+tb_top.uart.tx_char[7:0]
+[color] 4
+tb_top.uart.tx_text[127:0]
+@200
+-
+-UART RX line driven by the UVM driver
+@28
+[color] 3
+tb_top.uart.rxd
+@820
+tb_top.uart.rx_field[47:0]
+@28
+tb_top.uart.rx_sample
+@820
+[color] 5
+tb_top.uart.rx_char[7:0]
+[color] 5
+tb_top.uart.rx_text[127:0]
+@200
+-
+-DUT receiver
+@2022
+^1 waves/uart_state.txt
+tb_top.dut.rx_state[2:0]
+@820
+tb_top.dut.rx_char[7:0]
+@24
+tb_top.dut.rxf_level[4:0]
+@200
+-
+-Interrupt
+@28
+[color] 1
+tb_top.uart.irq
