@@ -1,0 +1,164 @@
+//=============================================================================
+//  Project     : UVM-Based Verification of an APB Peripheral with UART
+//  Author      : Rohit, RV College of Engineering (RVCE)
+//  File        : apb_uart.sv
+//  Description : Top level of the APB-UART peripheral (DUT).
+//
+//         +-------------------------------------------------------------+
+//  APB4   |  apb_uart_regs   +---------+   +---------+                  |
+//  ------>|  (CSRs, PSLVERR, |TX FIFO  |-->| uart_tx |--+---------------|--> uart_txd
+//  <------|   wait states,   |16 x 8   |   +---------+  | loopback      |
+//         |   IRQ logic)     +---------+                v               |
+//         |                  +---------+   +---------+ mux  +-------+   |
+//         |                  |RX FIFO  |<--| uart_rx |<-----| 2FF   |<--|--- uart_rxd
+//  irq <--|                  |16 x 8   |   +---------+      | sync  |   |
+//         |                  +---------+                    +-------+   |
+//         |          uart_baud_gen (16x tick) shared by TX and RX       |
+//         +-------------------------------------------------------------+
+//
+//  In loopback mode the TX serial stream is routed internally to the
+//  receiver and the external uart_txd pin is held in the idle (mark) state.
+//=============================================================================
+module apb_uart
+  import apb_uart_pkg::*;
+#(
+  parameter int FIFO_DEPTH  = 16,
+  parameter int WAIT_STATES = 0
+) (
+  // APB4 slave
+  input  logic        PCLK,
+  input  logic        PRESETn,
+  input  logic        PSEL,
+  input  logic        PENABLE,
+  input  logic        PWRITE,
+  input  logic [11:0] PADDR,
+  input  logic [31:0] PWDATA,
+  input  logic [3:0]  PSTRB,
+  output logic [31:0] PRDATA,
+  output logic        PREADY,
+  output logic        PSLVERR,
+  // UART serial pins
+  output logic        uart_txd,
+  input  logic        uart_rxd,
+  // interrupt
+  output logic        irq
+);
+
+  localparam int AW = $clog2(FIFO_DEPTH);
+
+  //---------------------------------------------------------------------------
+  // Internal wires
+  //---------------------------------------------------------------------------
+  logic        tx_en, rx_en, par_en, par_odd, stop2, loopback;
+  logic [1:0]  dlen;
+  logic [15:0] baud_div;
+  logic        tx_flush, rx_flush;
+  logic        tick16;
+
+  logic        txf_push, txf_pop, txf_full, txf_empty;
+  logic [7:0]  txf_wdata, txf_rdata;
+  logic [AW:0] txf_level;
+
+  logic        rxf_push, rxf_pop, rxf_full, rxf_empty;
+  logic [7:0]  rxf_wdata, rxf_rdata;
+  logic [AW:0] rxf_level;
+
+  logic        tx_line, tx_busy, rx_busy;
+  logic        perr_set, ferr_set, ovr_set;
+  logic        rxd_meta, rxd_sync, rx_in;
+
+  // Debug / waveform visibility (observed in the waveform, not used by logic)
+  /* verilator lint_off UNUSEDSIGNAL */
+  uart_state_e tx_state, rx_state;
+  logic [7:0]  tx_char, rx_char;
+  logic [2:0]  tx_bit_idx, rx_bit_idx;
+  /* verilator lint_on UNUSEDSIGNAL */
+
+  //---------------------------------------------------------------------------
+  // APB register block
+  //---------------------------------------------------------------------------
+  apb_uart_regs #(
+    .WAIT_STATES (WAIT_STATES),
+    .FIFO_AW     (AW)
+  ) u_regs (
+    .PCLK, .PRESETn, .PSEL, .PENABLE, .PWRITE, .PADDR, .PWDATA, .PSTRB,
+    .PRDATA, .PREADY, .PSLVERR,
+    .tx_en, .rx_en, .par_en, .par_odd, .stop2, .loopback, .dlen, .baud_div,
+    .tx_flush, .rx_flush,
+    .tx_push  (txf_push),  .tx_wdata (txf_wdata), .tx_full (txf_full),
+    .tx_empty (txf_empty), .tx_level (txf_level),
+    .rx_pop   (rxf_pop),   .rx_rdata (rxf_rdata), .rx_full (rxf_full),
+    .rx_empty (rxf_empty), .rx_level (rxf_level),
+    .tx_busy, .rx_busy, .perr_set, .ferr_set, .ovr_set,
+    .irq
+  );
+
+  //---------------------------------------------------------------------------
+  // Baud generator (runs while either direction is enabled)
+  //---------------------------------------------------------------------------
+  uart_baud_gen u_baud (
+    .clk    (PCLK),
+    .rst_n  (PRESETn),
+    .enable (tx_en | rx_en),
+    .div    (baud_div),
+    .tick16 (tick16)
+  );
+
+  //---------------------------------------------------------------------------
+  // FIFOs
+  //---------------------------------------------------------------------------
+  sync_fifo #(.WIDTH(8), .DEPTH(FIFO_DEPTH)) u_tx_fifo (
+    .clk (PCLK), .rst_n (PRESETn), .flush (tx_flush),
+    .push (txf_push), .wdata (txf_wdata),
+    .pop  (txf_pop),  .rdata (txf_rdata),
+    .full (txf_full), .empty (txf_empty), .level (txf_level)
+  );
+
+  sync_fifo #(.WIDTH(8), .DEPTH(FIFO_DEPTH)) u_rx_fifo (
+    .clk (PCLK), .rst_n (PRESETn), .flush (rx_flush),
+    .push (rxf_push), .wdata (rxf_wdata),
+    .pop  (rxf_pop),  .rdata (rxf_rdata),
+    .full (rxf_full), .empty (rxf_empty), .level (rxf_level)
+  );
+
+  //---------------------------------------------------------------------------
+  // Transmitter
+  //---------------------------------------------------------------------------
+  uart_tx u_tx (
+    .clk (PCLK), .rst_n (PRESETn), .tick16,
+    .tx_en, .dlen, .par_en, .par_odd, .stop2,
+    .fifo_empty (txf_empty), .fifo_rdata (txf_rdata), .fifo_pop (txf_pop),
+    .txd (tx_line), .busy (tx_busy),
+    .state (tx_state), .cur_char (tx_char), .bit_idx (tx_bit_idx)
+  );
+
+  //---------------------------------------------------------------------------
+  // RX input: 2-flop synchroniser + loopback mux
+  //---------------------------------------------------------------------------
+  always_ff @(posedge PCLK or negedge PRESETn) begin
+    if (!PRESETn) begin
+      rxd_meta <= 1'b1;
+      rxd_sync <= 1'b1;
+    end else begin
+      rxd_meta <= uart_rxd;
+      rxd_sync <= rxd_meta;
+    end
+  end
+
+  assign rx_in    = loopback ? tx_line : rxd_sync;
+  assign uart_txd = loopback ? 1'b1    : tx_line;
+
+  //---------------------------------------------------------------------------
+  // Receiver
+  //---------------------------------------------------------------------------
+  uart_rx u_rx (
+    .clk (PCLK), .rst_n (PRESETn), .tick16,
+    .rx_en, .dlen, .par_en, .par_odd,
+    .rx_in,
+    .fifo_full (rxf_full), .fifo_push (rxf_push), .fifo_wdata (rxf_wdata),
+    .perr_set, .ferr_set, .ovr_set,
+    .busy (rx_busy),
+    .state (rx_state), .rx_char (rx_char), .bit_idx (rx_bit_idx)
+  );
+
+endmodule : apb_uart
