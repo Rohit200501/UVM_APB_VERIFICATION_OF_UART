@@ -1,0 +1,12 @@
+Coverage Summary:
+  line       :  98.1% (  51/  52)
+  toggle     :  85.9% (1641/1910)
+  branch     : 100.0% (  94/  94)
+  expr       :   0.0% (   0/   0)
+  fsm_state  :   0.0% (   0/   0)
+  fsm_arc    :   0.0% (   0/   0)
+  covergroup : 100.0% ( 125/ 125)
+  user       : 100.0% (   5/   5)
+Annotation Summary:
+  lines with all attached points covered : 96.4%  (451/468)
+See lines with '%00' in sim/cov/annotated
