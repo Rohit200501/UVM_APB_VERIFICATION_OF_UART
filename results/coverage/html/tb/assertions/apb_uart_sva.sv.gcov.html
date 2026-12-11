@@ -1,0 +1,175 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - merged.info - tb/assertions/tb/assertions/apb_uart_sva.sv</title>
+  <link rel="stylesheet" type="text/css" href="../../../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../../../index.html">top level</a> - <a href="index.html">tb/assertions/tb/assertions</a> - apb_uart_sva.sv<span style="font-size: 80%;"> (source / <a href="apb_uart_sva.sv.func-c.html">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">merged.info</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-06 15:43:34</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry">0</td>
+          </tr>
+                  <tr><td><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 :             : //=============================================================================</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : //  Project     : UVM-Based Verification of an APB Peripheral with UART</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : //  Author      : Rohit, RV College of Engineering (RVCE)</span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : //  File        : apb_uart_sva.sv</span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : //  Description : SystemVerilog Assertions, bound onto the DUT (see tb_top).</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : //                * AMBA APB4 protocol rules (master + slave side)</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : //                * UART line idle / loopback rules</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : //                Failures are reported with $error so they also count as</span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : //                simulator errors in the regression summary.</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : //=============================================================================</span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : module apb_uart_sva (</span>
+<span id="L12"><span class="lineNum">      12</span>                 :             :   input logic        PCLK,</span>
+<span id="L13"><span class="lineNum">      13</span>                 :             :   input logic        PRESETn,</span>
+<span id="L14"><span class="lineNum">      14</span>                 :             :   input logic        PSEL,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :             :   input logic        PENABLE,</span>
+<span id="L16"><span class="lineNum">      16</span>                 :             :   input logic        PWRITE,</span>
+<span id="L17"><span class="lineNum">      17</span>                 :             :   input logic [11:0] PADDR,</span>
+<span id="L18"><span class="lineNum">      18</span>                 :             :   input logic [31:0] PWDATA,</span>
+<span id="L19"><span class="lineNum">      19</span>                 :             :   input logic [3:0]  PSTRB,</span>
+<span id="L20"><span class="lineNum">      20</span>                 :             :   input logic [31:0] PRDATA,</span>
+<span id="L21"><span class="lineNum">      21</span>                 :             :   input logic        PREADY,</span>
+<span id="L22"><span class="lineNum">      22</span>                 :             :   input logic        PSLVERR,</span>
+<span id="L23"><span class="lineNum">      23</span>                 :             :   input logic        uart_txd,</span>
+<span id="L24"><span class="lineNum">      24</span>                 :             :   input logic        uart_rxd,</span>
+<span id="L25"><span class="lineNum">      25</span>                 :             :   input logic        irq</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : );</span>
+<span id="L27"><span class="lineNum">      27</span>                 :             : </span>
+<span id="L28"><span class="lineNum">      28</span>                 :             :   default clocking cb_sva @(posedge PCLK); endclocking</span>
+<span id="L29"><span class="lineNum">      29</span>                 :             :   default disable iff (!PRESETn);</span>
+<span id="L30"><span class="lineNum">      30</span>                 :             : </span>
+<span id="L31"><span class="lineNum">      31</span>                 :             :   //------------------------------------------------------------------ APB ---</span>
+<span id="L32"><span class="lineNum">      32</span>                 :             :   // A1: SETUP phase is always followed by an ACCESS phase</span>
+<span id="L33"><span class="lineNum">      33</span>                 :             :   property p_setup_to_access;</span>
+<span id="L34"><span class="lineNum">      34</span>                 :             :     (PSEL &amp;&amp; !PENABLE) |=&gt; (PSEL &amp;&amp; PENABLE);</span>
+<span id="L35"><span class="lineNum">      35</span>                 :             :   endproperty</span>
+<span id="L36"><span class="lineNum">      36</span>                 :             :   A1_SETUP_TO_ACCESS: assert property (p_setup_to_access)</span>
+<span id="L37"><span class="lineNum">      37</span>                 :             :     else $error(&quot;[SVA][APB] SETUP phase not followed by ACCESS phase&quot;);</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             : </span>
+<span id="L39"><span class="lineNum">      39</span>                 :             :   // A2: PENABLE is only asserted while PSEL is asserted</span>
+<span id="L40"><span class="lineNum">      40</span>                 :             :   A2_PENABLE_NEEDS_PSEL: assert property (PENABLE |-&gt; PSEL)</span>
+<span id="L41"><span class="lineNum">      41</span>                 :             :     else $error(&quot;[SVA][APB] PENABLE high without PSEL&quot;);</span>
+<span id="L42"><span class="lineNum">      42</span>                 :             : </span>
+<span id="L43"><span class="lineNum">      43</span>                 :             :   // A3: Address/control/data stable while the slave inserts wait states</span>
+<span id="L44"><span class="lineNum">      44</span>                 :             :   property p_stable_during_wait;</span>
+<span id="L45"><span class="lineNum">      45</span>                 :             :     (PSEL &amp;&amp; PENABLE &amp;&amp; !PREADY) |=&gt;</span>
+<span id="L46"><span class="lineNum">      46</span>                 :             :       ($stable(PADDR) &amp;&amp; $stable(PWRITE) &amp;&amp; $stable(PWDATA) &amp;&amp; $stable(PSTRB)</span>
+<span id="L47"><span class="lineNum">      47</span>                 :             :        &amp;&amp; PSEL &amp;&amp; PENABLE);</span>
+<span id="L48"><span class="lineNum">      48</span>                 :             :   endproperty</span>
+<span id="L49"><span class="lineNum">      49</span>                 :             :   A3_STABLE_DURING_WAIT: assert property (p_stable_during_wait)</span>
+<span id="L50"><span class="lineNum">      50</span>                 :             :     else $error(&quot;[SVA][APB] signals changed during wait state&quot;);</span>
+<span id="L51"><span class="lineNum">      51</span>                 :             : </span>
+<span id="L52"><span class="lineNum">      52</span>                 :             :   // A4: Address/control stable from SETUP into ACCESS</span>
+<span id="L53"><span class="lineNum">      53</span>                 :             :   property p_stable_setup_access;</span>
+<span id="L54"><span class="lineNum">      54</span>                 :             :     (PSEL &amp;&amp; !PENABLE) |=&gt; ($stable(PADDR) &amp;&amp; $stable(PWRITE) &amp;&amp; $stable(PWDATA));</span>
+<span id="L55"><span class="lineNum">      55</span>                 :             :   endproperty</span>
+<span id="L56"><span class="lineNum">      56</span>                 :             :   A4_STABLE_SETUP_ACCESS: assert property (p_stable_setup_access)</span>
+<span id="L57"><span class="lineNum">      57</span>                 :             :     else $error(&quot;[SVA][APB] address/control changed between SETUP and ACCESS&quot;);</span>
+<span id="L58"><span class="lineNum">      58</span>                 :             : </span>
+<span id="L59"><span class="lineNum">      59</span>                 :             :   // A5: PENABLE drops after a completed transfer</span>
+<span id="L60"><span class="lineNum">      60</span>                 :             :   A5_PENABLE_DEASSERT: assert property ((PSEL &amp;&amp; PENABLE &amp;&amp; PREADY) |=&gt; !PENABLE)</span>
+<span id="L61"><span class="lineNum">      61</span>                 :             :     else $error(&quot;[SVA][APB] PENABLE not de-asserted after transfer&quot;);</span>
+<span id="L62"><span class="lineNum">      62</span>                 :             : </span>
+<span id="L63"><span class="lineNum">      63</span>                 :             :   // A6: PSLVERR is only valid in the last cycle of a transfer</span>
+<span id="L64"><span class="lineNum">      64</span>                 :             :   A6_PSLVERR_TIMING: assert property (PSLVERR |-&gt; (PSEL &amp;&amp; PENABLE &amp;&amp; PREADY))</span>
+<span id="L65"><span class="lineNum">      65</span>                 :             :     else $error(&quot;[SVA][APB] PSLVERR outside the completing ACCESS cycle&quot;);</span>
+<span id="L66"><span class="lineNum">      66</span>                 :             : </span>
+<span id="L67"><span class="lineNum">      67</span>                 :             :   // A7: APB4 - PSTRB must be zero for read transfers</span>
+<span id="L68"><span class="lineNum">      68</span>                 :             :   A7_PSTRB_READ_ZERO: assert property ((PSEL &amp;&amp; !PWRITE) |-&gt; (PSTRB == 4'b0000))</span>
+<span id="L69"><span class="lineNum">      69</span>                 :             :     else $error(&quot;[SVA][APB] PSTRB non-zero during a read&quot;);</span>
+<span id="L70"><span class="lineNum">      70</span>                 :             : </span>
+<span id="L71"><span class="lineNum">      71</span>                 :             :   // A8: The slave never stalls for more than 15 cycles</span>
+<span id="L72"><span class="lineNum">      72</span>                 :             :   A8_NO_HANG: assert property ((PSEL &amp;&amp; PENABLE &amp;&amp; !PREADY) |-&gt; ##[1:15] PREADY)</span>
+<span id="L73"><span class="lineNum">      73</span>                 :             :     else $error(&quot;[SVA][APB] PREADY stuck low&quot;);</span>
+<span id="L74"><span class="lineNum">      74</span>                 :             : </span>
+<span id="L75"><span class="lineNum">      75</span>                 :             :   //----------------------------------------------------------------- UART ---</span>
+<span id="L76"><span class="lineNum">      76</span>                 :             :   // U1: the TX line comes out of reset in the idle (mark = 1) state</span>
+<span id="L77"><span class="lineNum">      77</span>                 :             :   property p_txd_idle_after_reset;</span>
+<span id="L78"><span class="lineNum">      78</span>                 :             :     $rose(PRESETn) |-&gt; uart_txd;</span>
+<span id="L79"><span class="lineNum">      79</span>                 :             :   endproperty</span>
+<span id="L80"><span class="lineNum">      80</span>                 :             :   U1_TXD_IDLE_AFTER_RESET: assert property (@(posedge PCLK) p_txd_idle_after_reset)</span>
+<span id="L81"><span class="lineNum">      81</span>                 :             :     else $error(&quot;[SVA][UART] TXD not idle after reset&quot;);</span>
+<span id="L82"><span class="lineNum">      82</span>                 :             : </span>
+<span id="L83"><span class="lineNum">      83</span>                 :             :   //-------------------------------------------------------------- Covers ---</span>
+<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC tlaBgGNC">         740 :   C1_WRITE_XFER : cover property (PSEL &amp;&amp; PENABLE &amp;&amp; PREADY &amp;&amp;  PWRITE);</span></span>
+<span id="L85"><span class="lineNum">      85</span>                 :<span class="tlaGNC">        6134 :   C2_READ_XFER  : cover property (PSEL &amp;&amp; PENABLE &amp;&amp; PREADY &amp;&amp; !PWRITE);</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">          12 :   C3_SLVERR     : cover property (PSEL &amp;&amp; PENABLE &amp;&amp; PREADY &amp;&amp; PSLVERR);</span></span>
+<span id="L87"><span class="lineNum">      87</span>                 :<span class="tlaGNC">          11 :   C4_IRQ_RISE   : cover property ($rose(irq));</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">        1803 :   C5_BACK2BACK  : cover property ((PSEL &amp;&amp; PENABLE &amp;&amp; PREADY) ##1 (PSEL &amp;&amp; !PENABLE));</span></span>
+<span id="L89"><span class="lineNum">      89</span>                 :             : </span>
+<span id="L90"><span class="lineNum">      90</span>                 :             : endmodule : apb_uart_sva</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.0-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
