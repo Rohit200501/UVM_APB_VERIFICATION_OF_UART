@@ -1,0 +1,7 @@
+# Results of this code (with errors seen for each bug, seed 1)
+BUG_TX_PARITY -> CAUGHT  by uart_format_sweep_test     (48 errors) DUT transmitted a frame with a WRONG parity bit: TX data=0x0b '.' perr
+BUG_RX_OVERRUN -> CAUGHT  by uart_fifo_overflow_test    (1 errors) RX overrun: ISR=0x03, expected bits 010000 under mask 010000
+BUG_RO_WRITE -> CAUGHT  by uart_reg_access_test       (2 errors) PSLVERR mismatch: expected 1 for WRITE addr=0x8   (STATUS  ) data=0xff
+BUG_BAUD -> CAUGHT  by uart_baud_sweep_test       (65 errors) RXDATA returned 0x18 but the model FIFO is empty
+BUG_FIFO_FULL -> CAUGHT  by uart_fifo_overflow_test    (5 errors) write TXDATA = 0x21 returned UVM_NOT_OK
+  5 of 5 injected bugs caught
